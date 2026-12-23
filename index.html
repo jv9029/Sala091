@@ -218,7 +218,18 @@ button:active{background:#cbd2dd}
 #avatar{width:40px;height:40px;border-radius:50%}
 #cuenta button{width:auto;padding:6px 12px;font-size:13px}
 #discord{display:flex;align-items:center;justify-content:center;gap:10px;width:auto;padding:12px 24px}
+.entrada #discord[hidden]{display:none}
+#invitado{width:auto;padding:10px 24px}
 #discord img{width:28px;height:28px}
+#icono-admin{display:none}
+#admin .contenido{padding:12px;overflow:auto}
+.windows .barra input.buscar{width:min(200px,30vw);margin:0;padding:6px 14px;border:0;border-radius:20px;background:#f3f3f3;color:#222;font-size:14px;box-shadow:none}
+.windows .barra .tarea{color:#fff}
+#resultados{position:absolute;left:44px;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:25;width:min(300px,80vw);padding:6px;border-radius:8px;background:#2b2432;border:1px solid #443c4c;box-shadow:0 10px 30px #0008}
+#resultados[hidden]{display:none}
+#resultados button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:9px}
+#v-mapa:not([hidden]){display:flex;flex-direction:column;padding:0}
+#mapa{flex:1;width:100%;min-height:320px;border:0}
 </style>
 </head>
 <body>
@@ -228,15 +239,21 @@ button:active{background:#cbd2dd}
 </div>
 <div id="menu" inert><div class="entrada">
   <div id="cuenta" hidden><img id="avatar" alt=""><strong id="nick"></strong><button type="button" id="salir">Cerrar sesión</button></div>
-  <button type="button" id="discord"><img src="data:image/png;base64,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" alt="">Iniciar sesión con Discord</button>
+  <button type="button" id="discord" hidden><img src="data:image/png;base64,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" alt="">Iniciar sesión con Discord</button>
+  <button type="button" id="invitado">Acceder como invitado</button>
   <button type="button" id="empezar" hidden>Empezar Simulación</button>
   <p id="authmsg" role="status"></p>
 </div></div>
 <div id="juego" inert>
   <div id="fondo" hidden>
     <button type="button" class="icono" id="icono-tas"><i class="tasico"></i>TAS</button>
+    <button type="button" class="icono" id="icono-admin" hidden></button>
+    <section id="admin" class="app" hidden aria-label="Administrador">
+      <div class="titulo"><span>Administrador</span><span class="controles"><button type="button" class="min" aria-label="Minimizar">&#8211;</button><button type="button" class="max" aria-label="Restaurar o maximizar">&#10064;</button><button type="button" class="cerrar" aria-label="Salir">&#215;</button></span></div>
+      <div class="contenido"><p id="adminmsg" role="status"></p><div class="lista"><table><thead><tr><th>Nombre y apellido</th><th>Discord</th><th>Tiempo jugado</th></tr></thead><tbody id="agentes"></tbody></table></div></div>
+    </section>
     <section id="tas" class="app pequena sesion" hidden aria-label="TAS">
-      <nav id="tnav" hidden><button type="button" data-t="inicio">&#8962; Inicio</button><button type="button" data-t="indicativos"><i class="iradio"></i>Indicativos</button><button type="button" data-t="tas" aria-label="TAS" title="TAS"><i class="i112"></i></button></nav>
+      <nav id="tnav" hidden><button type="button" data-t="inicio">&#8962; Inicio</button><button type="button" data-t="indicativos"><i class="iradio"></i>Indicativos</button><button type="button" data-t="tas" aria-label="TAS" title="TAS"><i class="i112"></i></button><button type="button" data-t="mapa">&#128506; Mapa</button></nav>
       <div class="titulo"><span>TAS&#8482; Terminal de Asistencia al Servicio - [Gestión de Incidentes]</span>
         <span class="controles"><button type="button" class="min" aria-label="Minimizar">&#8211;</button><button type="button" class="max" aria-label="Restaurar o maximizar">&#10064;</button><button type="button" class="cerrar" aria-label="Salir">&#215;</button></span></div>
       <div class="contenido">
@@ -265,6 +282,9 @@ button:active{background:#cbd2dd}
               <footer>&#9679; EN LÍNEA &middot; 091 CNP &middot; Puesto H-50 &middot; Operador de Sala</footer>
             </div>
           </div>
+          <div class="vista" id="v-mapa" hidden>
+            <iframe id="mapa" title="Mapa de la Comunidad de Madrid" data-src="https://www.openstreetmap.org/export/embed.html?bbox=-4.58%2C39.88%2C-3.05%2C41.17&amp;layer=mapnik"></iframe>
+          </div>
           <div class="vista" id="v-indicativos">
             <div class="turno" id="turno"></div>
             <div class="bloque propio"><b>H-50</b> &middot; Estás tú<small id="yo"></small></div>
@@ -290,7 +310,8 @@ button:active{background:#cbd2dd}
       <div class="cuerpo"><p id="pregunta">¿Seguro que quieres salir del sistema?</p><div class="opciones"><button type="button" id="si">SÍ</button><button type="button" id="no">NO</button></div></div>
     </div>
   </div>
-  <div class="barra"><span>Terminal de la Policía Nacional</span><button type="button" class="tarea" id="tarea-tas" aria-label="TAS" hidden><i class="tasico"></i></button><button type="button" class="tarea" id="tarea-argos" aria-label="ARGOS 2.0" hidden><i class="argosico"></i></button><button type="button" id="apagar" aria-label="Apagar" title="Apagar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></svg></button><span id="reloj"></span></div>
+  <div id="resultados" hidden></div>
+  <div class="barra"><span>Terminal de la Policía Nacional</span><button type="button" class="tarea" id="tarea-admin" aria-label="Administrador" hidden>&#9881;</button><button type="button" class="tarea" id="tarea-tas" aria-label="TAS" hidden><i class="tasico"></i></button><button type="button" class="tarea" id="tarea-argos" aria-label="ARGOS 2.0" hidden><i class="argosico"></i></button><button type="button" id="apagar" aria-label="Apagar" title="Apagar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></svg></button><span id="reloj"></span></div>
   <main class="pantalla" id="login">
     <div class="ventana">
       <div class="titulo"><span>SIGPOL - Control de acceso</span><b aria-hidden="true">×</b></div>
@@ -370,7 +391,7 @@ $('form').addEventListener('submit', e => {
   $('usuario').readOnly = true;
   $('boton').disabled = true;
   $('espera').style.visibility = 'visible';
-  const tip = Math.floor(Math.random() * (8749 - 2374 + 1)) + 2374;
+  const tip = window.tipGuardado || Math.floor(Math.random() * (8749 - 2374 + 1)) + 2374;
   $('tip').value = tip;
   const teclear = setInterval(() => {
     $('clave').value += '*';
@@ -384,7 +405,7 @@ $('form').addEventListener('submit', e => {
     $('juego').classList.add('windows');
     const inicio = document.querySelector('.barra span');
     inicio.className = 'tareas';
-    inicio.innerHTML = '<i class="ini"></i><i class="buscar">Buscar</i>';
+    inicio.innerHTML = '<i class="ini"></i><input class="buscar" id="busca" placeholder="Buscar" aria-label="Buscar aplicaciones" autocomplete="off">';
     hora();
   }, 5000);
 });
@@ -617,6 +638,49 @@ const verTurno = () => {
 };
 repartir(); verTurno(); setInterval(verTurno, 30000);
 </script>
+<script>
+// buscador de la barra de tareas
+(() => {
+const BUSCABLES = [['tas', 'TAS', 'Terminal de Asistencia al Servicio'], ['argos', 'ARGOS 2.0', '']];
+const caja = $('resultados'), barra = document.querySelector('.barra');
+const app = id => apps.find(a => a.v.id === id);
+const limpiar = () => { caja.hidden = true; const b = $('busca'); if (b) b.value = ''; };
+const lanzar = id => { limpiar(); $('icono-' + id).click(); };
+const buscar = t => BUSCABLES.filter(([, n, d]) => (n + ' ' + d).toLowerCase().includes(t.trim().toLowerCase()));
+barra.addEventListener('input', e => {
+  if (e.target.id !== 'busca') return;
+  const t = e.target.value;
+  caja.replaceChildren(...(t.trim() ? buscar(t) : []).map(([id, n]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = n;
+    b.onclick = () => lanzar(id);
+    return b;
+  }));
+  caja.hidden = !caja.childElementCount;
+});
+barra.addEventListener('keydown', e => {
+  if (e.target.id !== 'busca') return;
+  if (e.key === 'Escape') return limpiar();
+  if (e.key !== 'Enter' || !e.target.value.trim()) return;
+  if (e.target.value === 'ADMINISTRADOR9029') {
+    limpiar();
+    abrir(app('admin'));
+    if (window.cargarAdmin) window.cargarAdmin();
+    else $('adminmsg').textContent = 'Solo disponible en la web alojada, con la cuenta de administrador.';
+    return;
+  }
+  const [primero] = buscar(e.target.value);
+  if (primero) lanzar(primero[0]);
+});
+$('fondo').addEventListener('pointerdown', limpiar);
+$('si').addEventListener('click', () => { limpiar(); $('agentes').replaceChildren(); });
+})();
+</script>
+<script>
+// el mapa se carga la primera vez que se abre la pestaña
+document.querySelectorAll('#tas [data-t="mapa"]').forEach(b => b.addEventListener('click', () => { const m = $('mapa'); if (!m.src) m.src = m.dataset.src; }));
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 // Solo datos públicos. El Client Secret NUNCA va aquí.
@@ -628,6 +692,16 @@ const CONFIG = {
 (() => {
 const panel = $('cuenta'), aviso = $('authmsg');
 const decir = t => aviso.textContent = t;
+let invitado = false;
+$('invitado').onclick = () => {
+  invitado = true;
+  $('discord').hidden = $('invitado').hidden = $('avatar').hidden = true;
+  panel.hidden = $('empezar').hidden = false;
+  $('nick').textContent = 'Invitado (no se guarda)';
+  $('salir').textContent = 'Salir';
+  $('salir').onclick = () => location.reload();
+  decir('');
+};
 if (CONFIG.SUPABASE_URL.includes('TU-PROYECTO') || CONFIG.DISCORD_CLIENT_ID.startsWith('TU_')) return decir('Falta configurar la URL de Supabase y el Client ID de Discord.');
 if (!window.supabase) return decir('No se pudo cargar Supabase. Revisa la conexión y recarga.');
 // supabase-js guarda aquí solo la sesión; la partida vive en la tabla players
@@ -647,9 +721,37 @@ $('discord').onclick = async () => {
     redirect_uri: redirect, state, code_challenge: reto, code_challenge_method: 'S256' });
 };
 
+let agente = { nombre: '', tip: 0 };
+$('form').addEventListener('submit', () => {
+  const nombre = $('usuario').value.trim();
+  if (!nombre) return;
+  agente = { nombre, tip: +$('tip').value };
+  window.tipGuardado = agente.tip;
+  guardar();
+});
+let pulso = null;
+const latido = () => { if (usuario && !document.hidden) db.rpc('latido').then(() => {}); };
+document.addEventListener('visibilitychange', latido);
+window.cargarAdmin = async () => {
+  $('agentes').replaceChildren();
+  $('adminmsg').textContent = 'Cargando…';
+  await latido();
+  const { data, error } = await db.rpc('admin_agentes');
+  if (error) return $('adminmsg').textContent = 'No se pueden ver los datos: esta cuenta no es administradora o falta ejecutar admin.sql.';
+  $('adminmsg').textContent = data.length + ' agentes registrados';
+  $('agentes').replaceChildren(...data.map(a => {
+    const tr = document.createElement('tr'), s = Number(a.segundos);
+    [a.nombre || 'Sin nombre todavía', a.discord, Math.floor(s / 3600) + ' h ' + Math.floor(s / 60) % 60 + ' min'].forEach(t => {
+      const td = document.createElement('td');
+      td.textContent = t;
+      tr.append(td);
+    });
+    return tr;
+  }));
+};
 const capturar = () => ({
   progreso: {
-    nombre: $('usuario').value,
+    nombre: agente.nombre, tip: agente.tip,
     unidades: Object.fromEntries(UNIDADES.map(u => [u.nombre, { distrito: comisarias.findIndex(c => c.unidades.has(u)), dotacion: u.dotacion || null }])),
     avisos, contador, actual: actual && actual.id,
   },
@@ -660,7 +762,10 @@ const aplicar = p => {
   extra = { dinero: p.dinero, nivel: p.nivel, configuracion: p.configuracion };
   const g = p.progreso;
   if (!g || !g.unidades) return;
-  $('usuario').value = g.nombre || '';
+  agente = g.tip ? { nombre: g.nombre, tip: g.tip } : { nombre: '', tip: 0 };
+  window.tipGuardado = agente.tip;
+  $('usuario').value = agente.nombre;
+  $('tip').value = agente.tip || '';
   comisarias.forEach(c => c.unidades.clear());
   UNIDADES.forEach(u => {
     const s = g.unidades[u.nombre];
@@ -691,16 +796,18 @@ const entrar = async session => {
   aplicar(data);
   $('avatar').src = data.avatar_url;
   $('nick').textContent = data.username;
-  if (!$('usuario').value) $('usuario').value = data.username;
-  $('discord').hidden = true;
+  $('discord').hidden = $('invitado').hidden = true;
   panel.hidden = $('empezar').hidden = false;
   reloj = setInterval(guardar, 4000);
+  latido();
+  pulso = setInterval(latido, 30000);
   decir('');
 };
 
 $('salir').onclick = async () => {
   await guardar();
   clearInterval(reloj);
+  clearInterval(pulso);
   usuario = null;
   await db.auth.signOut({ scope: 'local' });
   location.replace(redirect);
@@ -728,7 +835,10 @@ $('si').addEventListener('click', () => { if (antes) { aplicar(antes); guardar()
     }
   }
   const { data: { session } } = await db.auth.getSession();
-  if (session) await entrar(session);
+  if (invitado) return;
+  if (!session) { $('discord').hidden = false; return; }
+  panel.hidden = false;
+  await entrar(session);
 })();
 })();
 </script>
