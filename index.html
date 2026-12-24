@@ -230,6 +230,55 @@ button:active{background:#cbd2dd}
 #resultados button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:9px}
 #v-mapa:not([hidden]){display:flex;flex-direction:column;padding:0}
 #mapa{flex:1;width:100%;min-height:320px;border:0}
+.icono.tercero{left:180px}
+.ajico{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#0c55a5;font-style:normal;font-size:34px}
+#ajustes .contenido{overflow:auto}
+.apestanas{display:flex}
+#ajustes .apestanas button{width:auto;border-radius:0;font-size:13px}
+#ajustes button.sel{background:#1f5fd0;color:#fff}
+.apag{padding:14px}
+.apag[hidden],#aseguro[hidden]{display:none}
+.opc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.opc.columna{flex-direction:column;max-width:280px}
+#ajustes .opc button{width:auto;padding:9px 16px}
+#juego.letra-pequeno :is(.app .contenido,.icono){zoom:.88}
+#juego.letra-grande :is(.app .contenido,.icono){zoom:1.18}
+#juego:not(.oscuro) .app:is(#argos,#admin,#ajustes){background:#eef1f7;color:#1c2540;border-color:#a9b6d4}
+#juego:not(.oscuro) .app:is(#argos,#admin,#ajustes) .titulo{background:#dfe6f6;color:#1c2540}
+#juego:not(.oscuro) .app:is(#argos,#admin,#ajustes) :is(input,select,.bloque,.lista,#v-tas aside,#dtitulo){background:#fff;color:#1c2540;border-color:#a9b6d4}
+#juego:not(.oscuro) .app:is(#argos,#admin,#ajustes) button:not(.cerrar,.walkie,.sel,#tboton,#hablar){background:#fff;color:#1c2540;border-color:#a9b6d4}
+#juego:not(.oscuro) .app:is(#argos,#admin,#ajustes) :is(#tnav,.lista th,.principal footer,.apestanas){background:#d5ddef;color:#1c2540;border-color:#a9b6d4}
+#juego:not(.oscuro) .app:is(#argos,#admin,#ajustes) :is(.lista td,.bloque li){border-color:#a9b6d4}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes){background:#1a1e2e;color:#dfe4f5;border-color:#3a4470}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) .titulo{background:#121522;color:#dfe4f5}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) :is(input,select,.bloque,.lista,#v-tas aside,#dtitulo){background:#252b42;color:#dfe4f5;border-color:#3a4470}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) button:not(.cerrar,.walkie,.sel,#tboton,#hablar){background:#252b42;color:#dfe4f5;border-color:#3a4470}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) :is(#tnav,.lista th,.principal footer,.apestanas){background:#161a2a;color:#dfe4f5;border-color:#3a4470}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) :is(.lista td,.bloque li){border-color:#3a4470}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) #tnav button.sel{background:#252b42;color:#4d9bff}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) .bloque.propio{background:#1d2a4d}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) #avisos tr.sel{background:#2b3a63}
+#juego.oscuro .app:is(#tas,#argos,#admin,#ajustes) :is(h3,.sub){color:#4d9bff}
+#fichaje{margin-left:auto;align-self:center;white-space:nowrap;padding:3px 10px;margin-bottom:4px;border-radius:4px;background:#1d2a4d;color:#5cf08c;font:700 12px monospace}
+.estado{margin-left:auto;max-width:100%;padding:3px 4px;border:1px solid #0004;border-radius:3px;font:700 11px sans-serif;cursor:pointer}
+#v-inicio:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:8px;align-content:start}
+.col{display:flex;flex-direction:column;min-width:0}
+#v-inicio h3{margin:-12px -12px 10px;padding:8px;text-align:center;background:#7f93d633}
+.uni ul#disponibles{max-height:230px;overflow:auto}
+#tas #disponibles li:not(.grupo){flex-wrap:wrap;justify-content:flex-start}
+#tas #disponibles li:not(.grupo)::before{content:'';width:7px;height:7px;border-radius:50%;background:#2f9e53}
+#disponibles strong{flex:1;text-align:center;font-size:12px}
+#disponibles .estado{margin:0}
+.rapido{display:grid;grid-template-columns:1fr 1fr;gap:8px 30%}
+.fich{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#tas .fich button{padding:16px;font-weight:700}
+#tiempo{display:block;margin-top:8px;padding:14px;text-align:center;font:700 22px monospace;border:1px solid #8b919e66;border-radius:4px}
+.fich ul{font-size:12px}
+.mapa2 iframe{display:block;width:100%;height:240px;border:0}
+#ultimos{max-height:320px;overflow:auto;font-size:12px}
+#ultimos article{padding:8px 0;border-top:1px solid #8b919e55;cursor:pointer}
+#ultimos .est{float:right}
+#ultimos p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -252,8 +301,24 @@ button:active{background:#cbd2dd}
       <div class="titulo"><span>Administrador</span><span class="controles"><button type="button" class="min" aria-label="Minimizar">&#8211;</button><button type="button" class="max" aria-label="Restaurar o maximizar">&#10064;</button><button type="button" class="cerrar" aria-label="Salir">&#215;</button></span></div>
       <div class="contenido"><p id="adminmsg" role="status"></p><div class="lista"><table><thead><tr><th>Nombre y apellido</th><th>Discord</th><th>Tiempo jugado</th></tr></thead><tbody id="agentes"></tbody></table></div></div>
     </section>
+    <button type="button" class="icono tercero" id="icono-ajustes"><i class="ajico">&#9881;</i>Ajustes</button>
+    <section id="ajustes" class="app" hidden aria-label="Ajustes">
+      <div class="titulo"><span>Ajustes</span><span class="controles"><button type="button" class="min" aria-label="Minimizar">&#8211;</button><button type="button" class="max" aria-label="Restaurar o maximizar">&#10064;</button><button type="button" class="cerrar" aria-label="Salir">&#215;</button></span></div>
+      <div class="contenido">
+        <div class="apestanas"><button type="button" data-a="sis" class="sel">Ajustes del sistema</button><button type="button" data-a="juego">Ajustes del juego</button></div>
+        <div class="apag" id="a-sis">
+          <h3>Tamaño de texto</h3><div class="opc"><button type="button" data-letra="pequeno">Pequeño</button><button type="button" data-letra="mediano">Mediano</button><button type="button" data-letra="grande">Grande</button></div>
+          <h3>Color del sistema</h3><div class="opc"><button type="button" data-tema="claro">Claro</button><button type="button" data-tema="oscuro">Oscuro</button></div>
+        </div>
+        <div class="apag" id="a-juego" hidden>
+          <div class="opc columna"><button type="button" id="aguardar">Guardar partida</button><button type="button" id="asalir">Cerrar sesión</button><button type="button" id="areiniciar">Reiniciar partida</button></div>
+          <div id="aseguro" hidden><p>Se perderá todo el progreso, incluido lo guardado. ¿Seguro?</p><div class="opc"><button type="button" id="asi">SÍ, REINICIAR</button><button type="button" id="ano">NO</button></div></div>
+          <p id="ajmsg" role="status"></p>
+        </div>
+      </div>
+    </section>
     <section id="tas" class="app pequena sesion" hidden aria-label="TAS">
-      <nav id="tnav" hidden><button type="button" data-t="inicio">&#8962; Inicio</button><button type="button" data-t="indicativos"><i class="iradio"></i>Indicativos</button><button type="button" data-t="tas" aria-label="TAS" title="TAS"><i class="i112"></i></button><button type="button" data-t="mapa">&#128506; Mapa</button></nav>
+      <nav id="tnav" hidden><button type="button" data-t="inicio">&#8962; Inicio</button><button type="button" data-t="indicativos"><i class="iradio"></i>Indicativos</button><button type="button" data-t="tas" aria-label="TAS" title="TAS"><i class="i112"></i></button><button type="button" data-t="mapa">&#128506; Mapa</button><span id="fichaje" role="timer"></span></nav>
       <div class="titulo"><span>TAS&#8482; Terminal de Asistencia al Servicio - [Gestión de Incidentes]</span>
         <span class="controles"><button type="button" class="min" aria-label="Minimizar">&#8211;</button><button type="button" class="max" aria-label="Restaurar o maximizar">&#10064;</button><button type="button" class="cerrar" aria-label="Salir">&#215;</button></span></div>
       <div class="contenido">
@@ -267,7 +332,17 @@ button:active{background:#cbd2dd}
         </form>
         <div id="panel" hidden>
           
-          <div class="vista" id="v-inicio"><h2>Acceso rápido</h2><button type="button" class="acceso" data-t="indicativos"><i class="iradio"></i>Indicativos</button> <button type="button" class="acceso" data-t="tas" aria-label="TAS" title="TAS"><i class="i112"></i></button></div>
+          <div class="vista" id="v-inicio">
+            <div class="col">
+              <div class="bloque uni"><h3>Unidades disponibles</h3><ul id="disponibles"></ul></div>
+              <div class="bloque"><h3>Acceso rápido</h3><div class="rapido"><button type="button" data-t="indicativos">INDICATIVOS</button><button type="button" data-t="tas">TAS</button><button type="button" data-t="mapa">MAPA</button><button type="button" data-t="integrado">INTEGRADO</button></div></div>
+              <div class="bloque"><h3>Fichaje</h3><div class="fich"><div><button type="button" id="fichar"></button><output id="tiempo"></output></div><div><b>Últimos fichajes</b><ul id="fichajes"></ul></div></div></div>
+            </div>
+            <div class="col">
+              <div class="bloque mapa2"><h3>Mapa y TAS</h3><iframe id="mapa2" title="Mapa" data-src="https://www.openstreetmap.org/export/embed.html?bbox=-4.58%2C39.88%2C-3.05%2C41.17&amp;layer=mapnik"></iframe></div>
+              <div class="bloque ult"><h3>TAS · Últimos avisos</h3><div id="ultimos"></div></div>
+            </div>
+          </div>
           <div class="vista" id="v-tas">
             <aside><h4>TAS<span id="hora"></span></h4><b class="sub">OPERATIVA TAS</b><dl id="ficha"></dl></aside>
             <div class="principal">
@@ -311,7 +386,7 @@ button:active{background:#cbd2dd}
     </div>
   </div>
   <div id="resultados" hidden></div>
-  <div class="barra"><span>Terminal de la Policía Nacional</span><button type="button" class="tarea" id="tarea-admin" aria-label="Administrador" hidden>&#9881;</button><button type="button" class="tarea" id="tarea-tas" aria-label="TAS" hidden><i class="tasico"></i></button><button type="button" class="tarea" id="tarea-argos" aria-label="ARGOS 2.0" hidden><i class="argosico"></i></button><button type="button" id="apagar" aria-label="Apagar" title="Apagar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></svg></button><span id="reloj"></span></div>
+  <div class="barra"><span>Terminal de la Policía Nacional</span><button type="button" class="tarea" id="tarea-admin" aria-label="Administrador" hidden>&#9881;</button><button type="button" class="tarea" id="tarea-ajustes" aria-label="Ajustes" hidden>&#9881;</button><button type="button" class="tarea" id="tarea-tas" aria-label="TAS" hidden><i class="tasico"></i></button><button type="button" class="tarea" id="tarea-argos" aria-label="ARGOS 2.0" hidden><i class="argosico"></i></button><button type="button" id="apagar" aria-label="Apagar" title="Apagar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></svg></button><span id="reloj"></span></div>
   <main class="pantalla" id="login">
     <div class="ventana">
       <div class="titulo"><span>SIGPOL - Control de acceso</span><b aria-hidden="true">×</b></div>
@@ -442,6 +517,49 @@ const agentesDe = u => u.dotacion || (u.dotacion = Array.from({ length: u.agente
   tips.add(tip);
   return `${uno(NOMBRES)} ${uno(APELLIDOS)} ${uno(APELLIDOS)} · TIP ${tip}`;
 }));
+const ESTADOS_UNIDAD = [['descanso', 'DESCANSO', '#c9ced8', '#1c2540'], ['ocupado', 'OCUPADO', '#ffd83d', '#1c2540'], ['comisaria', 'EN SERVICIO / COMISARÍA', '#d9f5e1', '#17692f'], ['patrullaje', 'EN SERVICIO / PATRULLAJE', '#d9f5e1', '#17692f'], ['camino', 'EN CAMINO', '#ffd83d', '#1c2540'], ['escena', 'EN ESCENA', '#2463d6', '#fff'], ['traslado', 'TRASLADO', '#ffd83d', '#1c2540'], ['qrr', 'QRR', '#d32f2f', '#fff']];
+const selectorEstado = u => {
+  const s = document.createElement('select');
+  s.className = 'estado';
+  s.setAttribute('aria-label', 'Estado de ' + u.nombre);
+  s.append(...ESTADOS_UNIDAD.map(([valor, texto, fondo, letra]) => {
+    const o = el('option', texto);
+    o.value = valor;
+    o.style.background = fondo;
+    o.style.color = letra;
+    return o;
+  }));
+  s.value = u.estado || 'comisaria';
+  const [, , fondo, letra] = ESTADOS_UNIDAD.find(e => e[0] === s.value);
+  s.style.background = fondo;
+  s.style.color = letra;
+  s.onchange = () => {
+    u.estado = s.value;
+    if (s.value === 'descanso') {
+      delete u.estado;
+      comisarias.forEach(c => c.unidades.delete(u));
+    }
+    pintarCom();
+  };
+  return s;
+};
+// filas de "Unidades disponibles" del inicio
+const pintarInicio = () => $('disponibles').replaceChildren(...agrupar(u => comisarias.some(c => c.unidades.has(u)), u => {
+  const c = comisarias.find(x => x.unidades.has(u));
+  const li = el('li', ''), ver = el('button', u.abierta ? '▴' : '▾', 'ver'), radio = el('button', '', 'walkie');
+  ver.type = radio.type = 'button';
+  ver.setAttribute('aria-label', 'Ver agentes de ' + u.nombre);
+  ver.onclick = () => { u.abierta = !u.abierta; pintarCom(); };
+  radio.setAttribute('aria-label', 'Hablar con ' + u.nombre);
+  radio.append(el('i', '', 'iradio'));
+  li.append(el('span', u.nombre), ver, el('strong', c.caja.querySelector('h3').textContent), selectorEstado(u), radio);
+  if (u.abierta) {
+    const d = el('ul', '', 'agentes');
+    d.append(...agentesDe(u).map(a => el('li', a)));
+    li.append(d);
+  }
+  return li;
+}));
 const enAlguna = u => comisarias.some(c => c.unidades.has(u));
 const pintarLibres = () => $('libres').replaceChildren(...TIPOS.flatMap(([tipo, titulo]) => {
   const grupo = UNIDADES.filter(u => u.funcion === tipo && !enAlguna(u));
@@ -451,7 +569,7 @@ const pintarLibres = () => $('libres').replaceChildren(...TIPOS.flatMap(([tipo, 
   caja.append(el('h3', titulo), lista);
   return [caja];
 }));
-const pintarCom = () => { pintarLibres(); comisarias.forEach(c => {
+const pintarCom = () => { pintarLibres(); queueMicrotask(pintarInicio); comisarias.forEach(c => {
   c.lista.replaceChildren(...agrupar(u => c.unidades.has(u), u => {
     const li = el('li', u.nombre, 'arrastrable');
     const ver = el('button', u.abierta ? '▴' : '▾', 'ver'), radio = el('button', '', 'walkie');
@@ -461,7 +579,7 @@ const pintarCom = () => { pintarLibres(); comisarias.forEach(c => {
     ver.onclick = () => { u.abierta = !u.abierta; pintarCom(); };
     radio.setAttribute('aria-label', 'Hablar con ' + u.nombre);
     radio.append(el('i', '', 'iradio'));
-    li.append(ver, el('span', 'EN SERVICIO', 'servicio'), radio);
+    li.append(ver, selectorEstado(u), radio);
     if (u.abierta) {
       const dotacion = document.createElement('ul');
       dotacion.className = 'agentes';
@@ -473,7 +591,7 @@ const pintarCom = () => { pintarLibres(); comisarias.forEach(c => {
   }));
 }); };
 const arrastrar = (e, u) => {
-  if (e.button || e.target.closest('button, .agentes')) return;
+  if (e.button || e.target.closest('button, select, .agentes')) return;
   e.preventDefault();
   const copia = el('div', u.nombre, 'copia');
   document.body.append(copia);
@@ -487,6 +605,7 @@ const arrastrar = (e, u) => {
   };
   const fin = ev => {
     const destino = ev.type === 'pointerup' && bajo(ev);
+    if (destino === $('zona-fuera')) delete u.estado;
     if (destino) comisarias.forEach(c => c.caja === destino ? c.unidades.add(u) : c.unidades.delete(u));
     removeEventListener('pointermove', mueve);
     removeEventListener('pointerup', fin);
@@ -502,7 +621,7 @@ const arrastrar = (e, u) => {
 };
 const pintar = () => pintarCom();
 const pestana = t => {
-  document.querySelectorAll('.vista').forEach(v => v.hidden = v.id !== 'v-' + t);
+  document.querySelectorAll('.vista').forEach(v => v.hidden = v.id !== 'v-' + t && !(t === 'integrado' && (v.id === 'v-mapa' || v.id === 'v-tas')));
   document.querySelectorAll('#tnav button').forEach(b => b.classList.toggle('sel', b.dataset.t === t));
 };
 document.querySelectorAll('#tas [data-t]').forEach(b => b.onclick = () => pestana(b.dataset.t));
@@ -588,6 +707,15 @@ const verAvisos = () => {
     $('registro').replaceChildren(...actual.registro.map((r, i) => fila([i ? 'POLICÍA NACIONAL' : 'ASEM112', ...r])));
   }
   verFicha();
+  $('ultimos').replaceChildren(...(avisos.length ? avisos.slice(0, 5).map(a => {
+    const [nombre, color, , letra] = ESTADOS[a.estado], caja = el('article', ''), est = el('span', nombre, 'est');
+    est.style.background = color;
+    est.style.color = letra;
+    caja.append(el('b', 'Expediente ' + a.id), est, el('p', 'Aviso de prueba · Prioridad 2 · Calle de prueba, Madrid · ' + a.f.toLocaleString('es-ES')),
+      ...a.registro.map((r, i) => el('p', r[0] + ' · ' + (i ? 'Policía Nacional' : 'ASEM112') + ' · ' + r[1] + ': ' + r[2])));
+    caja.onclick = () => { actual = a; document.querySelector('#tnav [data-t="tas"]').click(); };
+    return caja;
+  }) : [el('p', 'Sin avisos.')]));
 };
 const verRecursos = () => {
   const elegido = $('recurso').value;
@@ -607,7 +735,7 @@ Object.keys(ESTADOS).forEach(k => {
   };
   $('estados').append(b);
 });
-document.querySelectorAll('#tas [data-t="tas"]').forEach(b => b.addEventListener('click', () => { verRecursos(); verAvisos(); }));
+document.querySelectorAll('#tas [data-t="tas"], #tas [data-t="integrado"]').forEach(b => b.addEventListener('click', () => { verRecursos(); verAvisos(); }));
 const hablar = () => {
   const texto = $('nota').value.trim();
   if (!texto || !actual) return;
@@ -627,6 +755,7 @@ verRecursos(); verAvisos();
 
 // reparto inicial: un coordinador por distrito y radiopatrullas al azar (5 en Centro, 4 en los otros)
 function repartir() {
+  UNIDADES.forEach(u => delete u.estado);
   const azar = UNIDADES.filter(u => u.funcion === 'Radiopatrulla');
   for (let i = azar.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [azar[i], azar[j]] = [azar[j], azar[i]]; }
   const coord = UNIDADES.filter(u => u.funcion === 'Unidad coordinadora');
@@ -641,7 +770,7 @@ repartir(); verTurno(); setInterval(verTurno, 30000);
 <script>
 // buscador de la barra de tareas
 (() => {
-const BUSCABLES = [['tas', 'TAS', 'Terminal de Asistencia al Servicio'], ['argos', 'ARGOS 2.0', '']];
+const BUSCABLES = [['tas', 'TAS', 'Terminal de Asistencia al Servicio'], ['argos', 'ARGOS 2.0', ''], ['ajustes', 'Ajustes', 'configuración']];
 const caja = $('resultados'), barra = document.querySelector('.barra');
 const app = id => apps.find(a => a.v.id === id);
 const limpiar = () => { caja.hidden = true; const b = $('busca'); if (b) b.value = ''; };
@@ -679,7 +808,80 @@ $('si').addEventListener('click', () => { limpiar(); $('agentes').replaceChildre
 </script>
 <script>
 // el mapa se carga la primera vez que se abre la pestaña
-document.querySelectorAll('#tas [data-t="mapa"]').forEach(b => b.addEventListener('click', () => { const m = $('mapa'); if (!m.src) m.src = m.dataset.src; }));
+document.querySelectorAll('#tas [data-t="mapa"], #tas [data-t="integrado"]').forEach(b => b.addEventListener('click', () => { const m = $('mapa'); if (!m.src) m.src = m.dataset.src; }));
+</script>
+<script>
+// Ajustes: la configuración se guarda con la partida
+(() => {
+window.CONFIGURACION = {};
+window.aplicarAjustes = c => {
+  const cfg = window.CONFIGURACION = { letra: 'mediano', tema: 'claro', ...c };
+  $('juego').classList.remove('letra-pequeno', 'letra-mediano', 'letra-grande');
+  $('juego').classList.add('letra-' + cfg.letra);
+  $('juego').classList.toggle('oscuro', cfg.tema === 'oscuro');
+  document.querySelectorAll('#a-sis [data-letra]').forEach(b => b.classList.toggle('sel', b.dataset.letra === cfg.letra));
+  document.querySelectorAll('#a-sis [data-tema]').forEach(b => b.classList.toggle('sel', b.dataset.tema === cfg.tema));
+};
+document.querySelectorAll('#a-sis .opc button').forEach(b => b.onclick = () => {
+  window.aplicarAjustes({ ...window.CONFIGURACION, ...b.dataset });
+  if (window.guardarPartida) window.guardarPartida();
+});
+document.querySelectorAll('#ajustes [data-a]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#ajustes [data-a]').forEach(x => x.classList.toggle('sel', x === b));
+  document.querySelectorAll('#ajustes .apag').forEach(v => v.hidden = v.id !== 'a-' + b.dataset.a);
+});
+const decir = t => $('ajmsg').textContent = t;
+$('aguardar').onclick = async () => {
+  decir('Guardando…');
+  const r = window.guardarPartida ? await window.guardarPartida() : null;
+  decir(r ? 'Partida guardada.' : r === false ? 'No se pudo guardar. Inténtalo de nuevo.' : 'Como invitado no se puede guardar.');
+};
+$('asalir').onclick = () => $('salir').click();
+$('areiniciar').onclick = () => $('aseguro').hidden = false;
+$('ano').onclick = () => $('aseguro').hidden = true;
+$('asi').onclick = async () => {
+  if (window.reiniciarPartida && !(await window.reiniciarPartida())) return decir('No se pudo reiniciar. Inténtalo de nuevo.');
+  location.reload();
+};
+window.aplicarAjustes();
+})();
+</script>
+<script>
+// fichaje: empieza al iniciar servicio; FICHAR lo pausa o reanuda; cerrar el TAS lo pausa
+(() => {
+window.FICHAJE = 0;
+window.FICHAJES = [];
+let antes = Date.now(), pausa = false, turno = null;
+const dos = n => String(Math.floor(n)).padStart(2, '0');
+const hms = t => dos(t / 3600) + ':' + dos(t / 60 % 60) + ':' + dos(t % 60);
+const pintar = () => {
+  $('fichaje').textContent = 'FICHAJE ' + hms(window.FICHAJE);
+  $('tiempo').textContent = hms(window.FICHAJE);
+  $('fichar').textContent = pausa ? 'FICHAR ENTRADA' : 'FICHAR SALIDA';
+  $('fichajes').replaceChildren(...window.FICHAJES.slice(0, 5).map(f => {
+    const li = document.createElement('li');
+    li.textContent = new Date(f.inicio).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' + hms(f.seg) + (f === turno ? ' · en curso' : '');
+    return li;
+  }));
+};
+const paso = () => {
+  const ahora = Date.now(), dentro = !$('panel').hidden;
+  if (!dentro) pausa = false;
+  if (turno && window.FICHAJES.includes(turno)) {
+    const s = (ahora - antes) / 1000;
+    turno.seg += s;
+    window.FICHAJE += s;
+  } else turno = null;
+  if (dentro && !pausa && !turno) window.FICHAJES = [turno = { inicio: ahora, seg: 0 }, ...window.FICHAJES].slice(0, 10);
+  if (!dentro || pausa) turno = null;
+  antes = ahora;
+  pintar();
+};
+$('fichar').onclick = () => { paso(); pausa = !pausa; paso(); };
+setInterval(paso, 1000);
+// los mapas del inicio se cargan al entrar en el servicio
+new MutationObserver(() => { const m = $('mapa2'); if (m && !$('panel').hidden && !m.src) m.src = m.dataset.src; }).observe($('panel'), { attributes: true });
+})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
@@ -749,18 +951,37 @@ window.cargarAdmin = async () => {
     return tr;
   }));
 };
+window.guardarPartida = async () => {
+  if (!usuario) return null;
+  ultimo = '';
+  await guardar();
+  return ultimo !== '';
+};
+// borra el progreso (se conservan los ajustes y el tiempo jugado)
+window.reiniciarPartida = async () => {
+  if (!usuario) return true;
+  const id = usuario;
+  clearInterval(reloj);
+  usuario = null;
+  await cola;
+  const { error } = await db.from('players').update({ progreso: {}, estadisticas: {}, dinero: 0, nivel: 1, actualizado: new Date().toISOString() }).eq('user_id', id);
+  if (error) { usuario = id; reloj = setInterval(guardar, 4000); return false; }
+  return true;
+};
 const capturar = () => ({
   progreso: {
     nombre: agente.nombre, tip: agente.tip,
-    unidades: Object.fromEntries(UNIDADES.map(u => [u.nombre, { distrito: comisarias.findIndex(c => c.unidades.has(u)), dotacion: u.dotacion || null }])),
-    avisos, contador, actual: actual && actual.id,
+    unidades: Object.fromEntries(UNIDADES.map(u => [u.nombre, { distrito: comisarias.findIndex(c => c.unidades.has(u)), dotacion: u.dotacion || null, estado: u.estado || null }])),
+    avisos, contador, actual: actual && actual.id, fichaje: Math.floor(window.FICHAJE), fichajes: window.FICHAJES,
   },
   estadisticas: { avisosCreados: contador, avisosFinalizados: avisos.filter(a => a.estado === 'FINALIZADO').length },
   ...extra,
+  configuracion: window.CONFIGURACION,
 });
 const aplicar = p => {
   extra = { dinero: p.dinero, nivel: p.nivel, configuracion: p.configuracion };
   const g = p.progreso;
+  window.aplicarAjustes(p.configuracion);
   if (!g || !g.unidades) return;
   agente = g.tip ? { nombre: g.nombre, tip: g.tip } : { nombre: '', tip: 0 };
   window.tipGuardado = agente.tip;
@@ -771,11 +992,14 @@ const aplicar = p => {
     const s = g.unidades[u.nombre];
     if (!s) return;
     u.dotacion = s.dotacion;
+    u.estado = s.estado;
     (s.dotacion || []).forEach(t => tips.add(+t.split('TIP ')[1]));
     if (comisarias[s.distrito]) comisarias[s.distrito].unidades.add(u);
   });
   avisos = g.avisos.map(a => ({ ...a, f: new Date(a.f) }));
   contador = g.contador;
+  window.FICHAJE = g.fichaje || 0;
+  window.FICHAJES = g.fichajes || [];
   actual = avisos.find(a => a.id === g.actual) || null;
   verAvisos();
 };
